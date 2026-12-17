@@ -1,0 +1,19 @@
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: mydb
+    volumes:
+      - dbbackup:/var/lib/mysql
+    networks:
+      - backend
+networks:
+    frontend:
+    backend:
+volumes:
+    dbbackup:
